@@ -7,4 +7,18 @@ authors = [
     { name = "e-hossam96", email = "ehh.hossam@gmail.com" }
 ]
 requires-python = ">=3.13.3"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115.12",
+    "torch>=2.7.0",
+    "transformers>=4.51.3",
+    "uvicorn[standard]>=0.34.2",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126" },
+]
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
