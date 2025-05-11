@@ -1,0 +1,10 @@
+[project]
+name = "sentiment-classification"
+version = "0.1.0"
+description = "Optimized Sentiment Classification Endpoint"
+readme = "README.md"
+authors = [
+    { name = "e-hossam96", email = "ehh.hossam@gmail.com" }
+]
+requires-python = ">=3.13.3"
+dependencies = []
