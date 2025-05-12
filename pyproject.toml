@@ -15,12 +15,17 @@ dependencies = [
     "transformers>=4.51.3",
     "uvicorn[standard]>=0.34.2",
 ]
-
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu126" },
+    { index = "pytorch-cpu" },
 ]
 [[tool.uv.index]]
-name = "pytorch-cu126"
-url = "https://download.pytorch.org/whl/cu126"
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
