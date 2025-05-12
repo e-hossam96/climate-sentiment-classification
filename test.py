@@ -3,14 +3,13 @@ import time
 import random
 import requests
 import logging
-from typing import Union, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm  # optional: install via `pip install tqdm`
 
 # ----------------------------- #
 #        Configuration          #
 # ----------------------------- #
-URL = "http://localhost:8000/classify"
+URL = "http://localhost:7860/classify"
 NUM_REQUESTS = 4000
 MAX_WORKERS = os.cpu_count()
 TIMEOUT = 20
@@ -46,7 +45,7 @@ def build_payload() -> dict:
 # ----------------------------- #
 #      Request Sender Logic     #
 # ----------------------------- #
-def send_request() -> Union[int, str]:
+def send_request() -> int | str:
     try:
         response = requests.post(
             URL,
