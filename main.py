@@ -1,25 +1,22 @@
 import uuid
-import torch
 import asyncio
 import transformers
-from typing import Dict
 from fastapi import FastAPI
 from pydantic import BaseModel
 from contextlib import asynccontextmanager
 from transformers import (
-    pipeline,
     AutoTokenizer,
-    AutoModelForSequenceClassification,
-    BitsAndBytesConfig,
 )
+from optimum.pipelines import pipeline
+from optimum.onnxruntime import ORTModelForSequenceClassification
 
 # ----------------------------- #
 #         Configurations        #
 # ----------------------------- #
 transformers.set_seed(42)
-torch.set_default_dtype(torch.bfloat16)
 
-MODEL_NAME = "climatebert/distilroberta-base-climate-sentiment"
+# MODEL_NAME = "climatebert/distilroberta-base-climate-sentiment"
+MODEL_NAME = "distilroberta-base-climate-sentiment-onnx-quantized"
 BATCH_PROCESS_INTERVAL = 0.01
 MAX_BATCH_SIZE = 128
 
@@ -27,7 +24,7 @@ MAX_BATCH_SIZE = 128
 #        Shared Storage         #
 # ----------------------------- #
 query_queue: asyncio.Queue = asyncio.Queue()
-results: Dict[str, Dict] = {}
+results: dict[str, dict] = {}
 classifier = None  # will be initialized in lifespan
 
 
@@ -36,16 +33,12 @@ classifier = None  # will be initialized in lifespan
 # ----------------------------- #
 def load_classifier(model_name: str):
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(
+    model = ORTModelForSequenceClassification.from_pretrained(
         model_name,
-        device_map="auto",
-        quantization_config=BitsAndBytesConfig(
-            load_in_4bit=True,
-            bnb_4bit_compute_dtype=torch.bfloat16,
-        ),
     )
     return pipeline(
-        "text-classification",
+        task="text-classification",
+        accelerator="ort",
         model=model,
         tokenizer=tokenizer,
         framework="pt",
