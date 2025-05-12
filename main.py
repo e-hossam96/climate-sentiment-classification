@@ -45,7 +45,10 @@ def load_classifier(model_name: str):
         ),
     )
     return pipeline(
-        "text-classification", model=model, tokenizer=tokenizer, framework="pt"
+        "text-classification",
+        model=model,
+        tokenizer=tokenizer,
+        framework="pt",
     )
 
 
