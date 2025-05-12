@@ -1,11 +1,11 @@
 ## the base or builder stage commands
 
 # decide on the python version
-FROM python:3.13.3-slim-bookworm AS base
+FROM python:3.12.10-slim-bookworm AS base
 
 # get the build essential tools
 RUN apt-get update && apt-get install --no-install-recommends -y \
-    curl ca-certificates build-essential cmake && \
+    curl ca-certificates && \
     apt-get clean && rm -rf /var/lib/apt/lists/* ~/.cache/
 
 # download the latest version of uv
@@ -24,12 +24,27 @@ COPY pyproject.toml ./pyproject.toml
 RUN uv sync --no-cache-dir --compile-bytecode \
     --no-install-project --verbose
 
+# add app env var to path
+ENV PATH="/app/.venv/bin:$PATH"
+
+# model export to onnx
+RUN optimum-cli export onnx \
+    --opset 14 --task text-classification \
+    --framework pt --dtype fp32 --device cpu \
+    --model climatebert/distilroberta-base-climate-sentiment \
+    distilroberta-base-climate-sentiment-onnx
+
+# model quantization
+RUN optimum-cli onnxruntime quantize --avx2 --per_channel \
+    --onnx_model distilroberta-base-climate-sentiment-onnx \
+    -o distilroberta-base-climate-sentiment-onnx-quantized
+
 # ------------------------------------------------------- #
 
 ## the main or production stage commands
 
 # same python version as base / builder stage
-FROM python:3.13.3-slim-bookworm AS main
+FROM python:3.12.10-slim-bookworm AS main
 
 # create a non-root user
 RUN useradd --create-home app_user
@@ -40,6 +55,8 @@ WORKDIR /app
 
 # copy env files from base to main image
 COPY --from=base /app/.venv ./.venv
+COPY --from=base /app/distilroberta-base-climate-sentiment-onnx-quantized \
+    ./distilroberta-base-climate-sentiment-onnx-quantized
 
 # add app env var to path
 ENV PATH="/app/.venv/bin:$PATH"
