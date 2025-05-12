@@ -6,22 +6,22 @@ readme = "README.md"
 authors = [
     { name = "e-hossam96", email = "ehh.hossam@gmail.com" }
 ]
-requires-python = ">=3.13.3"
+requires-python = ">=3.12.10"
 dependencies = [
     "accelerate>=1.6.0",
-    "bitsandbytes>=0.45.5",
     "fastapi>=0.115.12",
+    "optimum[onnxruntime]==1.24.0",
     "torch>=2.7.0",
-    "transformers>=4.51.3",
+    "transformers<4.49.0",
     "uvicorn[standard]>=0.34.2",
 ]
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu128" },
+    { index = "pytorch-cpu" },
 ]
 [[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 license = { text = "MIT" }
 classifiers = [
