@@ -1,7 +1,7 @@
 ---
 title: Climate Sentiment Classification
 emoji: 📚
-colorFrom: red
+colorFrom: blue
 colorTo: gray
 sdk: docker
 app_port: 7860
