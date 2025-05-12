@@ -63,6 +63,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 # copy project folders and files into image
 COPY main.py ./main.py
+COPY static ./static
 
 # expose the port
 EXPOSE 7860
