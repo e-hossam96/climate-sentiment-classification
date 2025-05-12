@@ -12,7 +12,7 @@ from tqdm import tqdm  # optional: install via `pip install tqdm`
 # ----------------------------- #
 URL = "http://localhost:8000/classify"
 NUM_REQUESTS = 4000
-MAX_WORKERS = os.cpu_count() * 8 or 2
+MAX_WORKERS = os.cpu_count()
 TIMEOUT = 20
 
 logging.basicConfig(level=logging.INFO)
