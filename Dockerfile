@@ -5,7 +5,7 @@ FROM python:3.13.3-slim-bookworm AS base
 
 # get the build essential tools
 RUN apt-get update && apt-get install --no-install-recommends -y \
-    curl ca-certificates && \
+    curl ca-certificates build-essential cmake && \
     apt-get clean && rm -rf /var/lib/apt/lists/* ~/.cache/
 
 # download the latest version of uv
