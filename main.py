@@ -1,7 +1,6 @@
 import uuid
 import logging
 import asyncio
-import datetime
 import transformers
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
