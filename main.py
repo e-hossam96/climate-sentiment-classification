@@ -20,7 +20,7 @@ from optimum.onnxruntime import ORTModelForSequenceClassification
 transformers.set_seed(42)
 
 MODEL_NAME = "distilroberta-base-climate-sentiment-onnx-quantized"
-BATCH_PROCESS_INTERVAL = 0.01
+BATCH_PROCESS_INTERVAL = 0.001
 MAX_BATCH_SIZE = 128
 
 # ----------------------------- #
@@ -141,7 +141,8 @@ async def classify(query: Query):
         async with lock:
             if query_id in results:
                 result = results.pop(query_id)
-        await asyncio.sleep(0.001)
+        if result is None:
+            await asyncio.sleep(0.001)
 
     return {"id": query_id, "result": result}
 
