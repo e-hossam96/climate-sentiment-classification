@@ -30,7 +30,13 @@ query_queue: asyncio.Queue = asyncio.Queue()
 results: dict[str, dict] = {}
 classifier = None  # will be initialized in lifespan
 
-logger = logging.getLogger("uvicorn")
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+
+logger = logging.getLogger(__name__)
 logger.info("Starting the application...")
 logger.info(f"Using model: {MODEL_NAME}")
 logger.info(f"Batch process interval: {BATCH_PROCESS_INTERVAL}")
@@ -118,8 +124,7 @@ app = FastAPI(lifespan=lifespan)
 # ----------------------------- #
 @app.post("/classify")
 async def classify(query: Query):
-    query_time = datetime.datetime.now(tz=datetime.timezone.utc)
-    logger.info(f"Received query at: {query_time.isoformat()}")
+    logger.info(f"{query.sentence}")
     query_id = str(uuid.uuid4())
     await query_queue.put({"id": query_id, "sentence": query.sentence})
 
