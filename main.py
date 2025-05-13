@@ -1,6 +1,7 @@
 import uuid
 import logging
 import asyncio
+import datetime
 import transformers
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -28,10 +29,7 @@ MAX_BATCH_SIZE = 128
 query_queue: asyncio.Queue = asyncio.Queue()
 results: dict[str, dict] = {}
 classifier = None  # will be initialized in lifespan
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
+
 logger = logging.getLogger("uvicorn")
 logger.info("Starting the application...")
 logger.info(f"Using model: {MODEL_NAME}")
@@ -120,7 +118,8 @@ app = FastAPI(lifespan=lifespan)
 # ----------------------------- #
 @app.post("/classify")
 async def classify(query: Query):
-    logger.info(f"Received query: {query.sentence}")
+    query_time = datetime.datetime.now(tz=datetime.timezone.utc)
+    logger.info(f"Received query at: {query_time.isoformat()}")
     query_id = str(uuid.uuid4())
     await query_queue.put({"id": query_id, "sentence": query.sentence})
 
