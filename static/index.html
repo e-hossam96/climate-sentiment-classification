@@ -38,9 +38,10 @@
     <div class="container text-center">
         <div class="card p-4 shadow-lg">
             <h2 class="mb-3">Climate Sentiment Classifier</h2>
-            <p class="mb-4">An optimized sentiment classifier hosted from <a
-                    href="https://huggingface.co/climatebert">ClimateBERT</a></p>
-            <input id="sentenceInput" type="text" class="form-control mb-3" placeholder="Enter your sentence here" />
+            <p class="mb-4">An optimized sentiment classifier to classify climate-related sentiment in climate-related
+                paragraphs hosted from <a href="https://huggingface.co/climatebert" target="_blank">ClimateBERT</a></p>
+            <input id="sentenceInput" type="text" class="form-control mb-3" placeholder="Enter your sentence here"
+                value="We emitted 13.4 million tonnes CO2 of Scope 2 (indirect emissions), being emissions arising from our consumption of purchased electricity, steam or heat." />
             <button class="btn btn-primary w-100" onclick="classifySentence()">Classify</button>
             <div class="loader" id="loader">
                 <div class="spinner-border text-primary" role="status">
@@ -70,7 +71,7 @@
                 });
 
                 const data = await response.json();
-                resultDiv.textContent = `Label: ${data.result.label} (Score: ${data.result.score.toFixed(3)})`;
+                resultDiv.textContent = `Label: ${data.result.label.toUpperCase()} | Score: ${data.result.score.toFixed(3)}`;
             } catch (err) {
                 resultDiv.textContent = "❌ Error: Unable to classify sentence.";
                 console.error(err);
