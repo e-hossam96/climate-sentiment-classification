@@ -43,7 +43,7 @@
             <input id="sentenceInput" type="text" class="form-control mb-3" placeholder="Enter your sentence here"
                 value="We emitted 13.4 million tonnes CO2 of Scope 2 (indirect emissions), being emissions arising from our consumption of purchased electricity, steam or heat." />
             <button class="btn btn-primary w-100" onclick="classifySentence()">Classify</button>
-            <div class="loader" id="loader">
+            <div class="loader" id="loader" style="display:none;">
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
                 </div>
@@ -61,6 +61,8 @@
             resultDiv.textContent = "";
             loader.style.display = "block";
 
+            const startTime = performance.now();  // Start timing
+
             try {
                 const response = await fetch(`${window.location.origin}/classify`, {
                     method: "POST",
@@ -71,7 +73,14 @@
                 });
 
                 const data = await response.json();
-                resultDiv.textContent = `Label: ${data.result.label.toUpperCase()} | Score: ${data.result.score.toFixed(3)}`;
+                const endTime = performance.now();  // End timing
+                const elapsed = (endTime - startTime).toFixed(2);
+
+                // Display label and score in bold, plus elapsed time
+                resultDiv.innerHTML =
+                    `Label: <b>${data.result.label.toUpperCase()}</b> | ` +
+                    `Score: <b>${data.result.score.toFixed(3)}</b> | ` +
+                    `Response Time: <b>${elapsed} ms</b>`;
             } catch (err) {
                 resultDiv.textContent = "❌ Error: Unable to classify sentence.";
                 console.error(err);
@@ -87,7 +96,7 @@
             }
         });
     </script>
-
 </body>
+
 
 </html>
