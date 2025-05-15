@@ -5,7 +5,7 @@ FROM python:3.12.10-slim-bookworm AS base
 
 # get the build essential tools
 RUN apt-get update && apt-get install --no-install-recommends -y \
-    curl ca-certificates && \
+    curl ca-certificates util-linux && \
     apt-get clean && rm -rf /var/lib/apt/lists/* ~/.cache/
 
 # download the latest version of uv
@@ -27,6 +27,9 @@ RUN uv sync --no-cache-dir --compile-bytecode \
 # add app env var to path
 ENV PATH="/app/.venv/bin:$PATH"
 
+# check cpu flags
+RUN lscpu | grep Flags
+
 # model export to onnx
 RUN optimum-cli export onnx \
     --opset 14 --task text-classification \
@@ -35,7 +38,7 @@ RUN optimum-cli export onnx \
     distilroberta-base-climate-sentiment-onnx
 
 # model quantization
-RUN optimum-cli onnxruntime quantize --avx2 --per_channel \
+RUN optimum-cli onnxruntime quantize --avx512_vnni --per_channel \
     --onnx_model distilroberta-base-climate-sentiment-onnx \
     -o distilroberta-base-climate-sentiment-onnx-quantized
 
