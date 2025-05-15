@@ -78,7 +78,7 @@
 
                 // Display label and score in bold, plus elapsed time
                 resultDiv.innerHTML =
-                    `Label: <b>${data.result.label}</b> -- ` +
+                    `Label: <b>${data.result.label.toUpperCase()}</b> -- ` +
                     `Score: <b>${data.result.score.toFixed(3)}</b> -- ` +
                     `Response Time: <b>${elapsed} ms</b>`;
             } catch (err) {
