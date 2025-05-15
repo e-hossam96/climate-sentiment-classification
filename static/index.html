@@ -78,8 +78,8 @@
 
                 // Display label and score in bold, plus elapsed time
                 resultDiv.innerHTML =
-                    `Label: <b>${data.result.label.toUpperCase()}</b> | ` +
-                    `Score: <b>${data.result.score.toFixed(3)}</b> | ` +
+                    `Label: <b>${data.result.label}</b> -- ` +
+                    `Score: <b>${data.result.score.toFixed(3)}</b> -- ` +
                     `Response Time: <b>${elapsed} ms</b>`;
             } catch (err) {
                 resultDiv.textContent = "❌ Error: Unable to classify sentence.";
