@@ -18,10 +18,10 @@ ENV PATH="/root/.local/bin:${PATH}"
 # define work directory
 WORKDIR /app
 
-# copy the env setup file only
-COPY pyproject.toml ./pyproject.toml
+# copy the env setup files only (the lockfile pins torch and friends)
+COPY pyproject.toml uv.lock ./
 
-RUN uv sync --no-cache-dir --compile-bytecode \
+RUN uv sync --locked --no-cache-dir --compile-bytecode \
     --no-install-project --verbose
 
 # add app env var to path
