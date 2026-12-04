@@ -1,102 +1,534 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sentiment Classifier</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Climate sentiment classifier · Hossam Mostafa</title>
+    <meta name="description"
+        content="Classify climate-related paragraphs as risk, opportunity or neutral with a quantized ClimateBERT model on ONNX Runtime." />
+    <meta property="og:title" content="Climate sentiment classifier" />
+    <meta property="og:image"
+        content="https://huggingface.co/spaces/e-hossam96/climate-sentiment-classification/resolve/main/thumbnail.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
+    <link rel="preload" href="brand/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="brand/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="brand/tokens.css" />
+    <link rel="stylesheet" href="brand/bundle.css" />
+    <script>
+        // Apply the saved or system theme before first paint.
+        (function () {
+            const saved = localStorage.getItem("theme");
+            const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        })();
+    </script>
     <style>
-        body {
-            background-color: #e3f2fd;
-            color: #0d47a1;
+        .page {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 var(--space-8);
         }
 
-        .container {
-            margin-top: 10%;
+        /* Header */
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            padding: var(--space-6) 0;
+            border-bottom: 1px solid var(--line);
         }
 
-        .card {
-            background-color: #bbdefb;
-            border: none;
-            border-radius: 1rem;
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-6);
+            font-size: 15px;
         }
 
-        .btn-primary {
-            background-color: #0d47a1;
-            border-color: #0d47a1;
+        .site-nav a {
+            color: var(--ink-muted);
+            text-decoration: none;
         }
 
-        .loader {
-            display: none;
-            margin-top: 10px;
+        .site-nav a:hover {
+            color: var(--ink);
+        }
+
+        .theme-toggle {
+            padding: 6px var(--space-3);
+            font-size: 14px;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: var(--space-12);
+            padding: var(--space-16) 0 var(--space-12);
+            align-items: end;
+        }
+
+        .hero h1 {
+            margin: var(--space-3) 0 var(--space-4);
+            font-size: 44px;
+            line-height: 52px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--signal);
+        }
+
+        .hero .lead {
+            margin: 0;
+            max-width: 52ch;
+            color: var(--ink-muted);
+        }
+
+        .facts {
+            margin: 0;
+            border-top: 2px solid var(--ink);
+            padding-top: var(--space-4);
+            display: grid;
+            gap: var(--space-4);
+        }
+
+        .facts div {
+            display: grid;
+            gap: var(--space-1);
+        }
+
+        .facts dd {
+            margin: 0;
+            font: var(--text-code);
+            color: var(--ink);
+        }
+
+        /* Classifier */
+        .workbench {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: var(--space-6);
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--paper-raised);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: var(--space-6);
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--space-3);
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 148px;
+            resize: vertical;
+            padding: var(--space-3) var(--space-4);
+            font: var(--text-body);
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+        }
+
+        textarea:focus-visible {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+        }
+
+        .examples .hm-label {
+            margin-right: var(--space-2);
+        }
+
+        .example-btn {
+            padding: 4px var(--space-3);
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--line);
+        }
+
+        .hm-btn[disabled] {
+            opacity: 0.6;
+            cursor: progress;
+        }
+
+        .hint {
+            font: var(--text-small);
+            color: var(--ink-muted);
+        }
+
+        kbd {
+            font: 400 12px/16px var(--font-mono);
+            padding: 1px 5px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Result */
+        .result {
+            display: grid;
+            gap: var(--space-6);
+        }
+
+        .stat {
+            display: grid;
+            gap: var(--space-2);
+            padding-bottom: var(--space-6);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .stat:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            line-height: 40px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-value .unit {
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--ink-muted);
+            margin-left: var(--space-1);
+        }
+
+        .result-tag {
+            justify-self: start;
+            font-size: 14px;
+            line-height: 20px;
+            padding: var(--space-1) var(--space-3);
+            text-transform: uppercase;
+        }
+
+        .empty {
+            margin: 0;
+            font: var(--text-small);
+            color: var(--ink-muted);
+        }
+
+        .error {
+            display: flex;
+            gap: var(--space-2);
+            align-items: flex-start;
+            margin: 0;
+            font: var(--text-small);
+            color: var(--danger);
+        }
+
+        .error svg {
+            flex: none;
+            margin-top: 1px;
+        }
+
+        /* Footer */
+        .site-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            margin-top: var(--space-24);
+            padding: var(--space-6) 0 var(--space-8);
+            border-top: 1px solid var(--line);
+        }
+
+        .site-footer a {
+            font: var(--text-code);
+            color: var(--ink-muted);
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: var(--ink);
+        }
+
+        .token-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .token-row span {
+            width: 10px;
+            height: 10px;
+            background: var(--line);
+        }
+
+        .token-row span.on {
+            background: var(--signal);
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 860px) {
+            .page {
+                padding: 0 var(--space-4);
+            }
+
+            .hero,
+            .workbench {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: var(--space-12) 0 var(--space-8);
+                gap: var(--space-8);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+                line-height: 40px;
+            }
+
+            .site-nav .nav-link {
+                display: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container text-center">
-        <div class="card p-4 shadow-lg">
-            <h2 class="mb-3">Climate Sentiment Classifier</h2>
-            <p class="mb-4">An optimized sentiment classifier to classify climate-related sentiment in climate-related
-                paragraphs hosted from <a href="https://huggingface.co/climatebert" target="_blank">ClimateBERT</a></p>
-            <input id="sentenceInput" type="text" class="form-control mb-3" placeholder="Enter your sentence here"
-                value="We emitted 13.4 million tonnes CO2 of Scope 2 (indirect emissions), being emissions arising from our consumption of purchased electricity, steam or heat." />
-            <button class="btn btn-primary w-100" onclick="classifySentence()">Classify</button>
-            <div class="loader" id="loader" style="display:none;">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
+    <div class="page">
+        <header class="site-header">
+            <a class="hm-lockup" href="https://hossammostafa.ai" aria-label="Hossam Mostafa, home">
+                <svg class="hm-mark" viewBox="0 0 70 64" aria-hidden="true">
+                    <rect class="i" x="8" y="6" width="12" height="52" />
+                    <rect class="i" x="8" y="26" width="36" height="12" />
+                    <rect class="i" x="32" y="26" width="12" height="32" />
+                    <rect class="s" x="50" y="46" width="12" height="12" />
+                </svg>
+                <span>Hossam Mostafa</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a class="nav-link" href="https://huggingface.co/climatebert/distilroberta-base-climate-sentiment"
+                    target="_blank" rel="noopener">Model card</a>
+                <a class="nav-link" href="https://hossammostafa.ai" target="_blank" rel="noopener">More work</a>
+                <button class="hm-btn hm-btn-secondary theme-toggle" id="themeToggle" type="button">Dark theme</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div>
+                    <div class="hm-label">NLP · Classification demo</div>
+                    <h1>Read a climate disclosure, get its <em>sentiment</em>.</h1>
+                    <p class="lead">Paste a paragraph from a climate report. The model labels it as a risk, an
+                        opportunity or neutral, and reports its confidence and the round-trip time.</p>
                 </div>
+                <dl class="facts">
+                    <div>
+                        <dt class="hm-label">Model</dt>
+                        <dd>ClimateBERT · DistilRoBERTa</dd>
+                    </div>
+                    <div>
+                        <dt class="hm-label">Runtime</dt>
+                        <dd>ONNX Runtime · int8 quantized</dd>
+                    </div>
+                    <div>
+                        <dt class="hm-label">Serving</dt>
+                        <dd>FastAPI · batches of 16 / 50 ms</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="workbench" aria-label="Classifier">
+                <div class="panel">
+                    <div class="panel-head">
+                        <label class="hm-label" for="sentenceInput">01 / Input paragraph</label>
+                        <span class="hint" id="charCount"></span>
+                    </div>
+                    <textarea id="sentenceInput"
+                        spellcheck="false">We emitted 13.4 million tonnes CO2 of Scope 2 (indirect emissions), being emissions arising from our consumption of purchased electricity, steam or heat.</textarea>
+
+                    <div class="examples">
+                        <span class="hm-label">Try</span>
+                        <button class="hm-btn hm-btn-secondary example-btn" type="button" data-example="risk">A
+                            risk</button>
+                        <button class="hm-btn hm-btn-secondary example-btn" type="button"
+                            data-example="opportunity">An opportunity</button>
+                        <button class="hm-btn hm-btn-secondary example-btn" type="button"
+                            data-example="neutral">A neutral fact</button>
+                    </div>
+
+                    <div class="actions">
+                        <button class="hm-btn hm-btn-primary" id="classifyBtn" type="button">Classify
+                            paragraph</button>
+                        <span class="hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                    </div>
+                </div>
+
+                <div class="panel" aria-live="polite">
+                    <div class="panel-head">
+                        <span class="hm-label">02 / Result</span>
+                    </div>
+                    <div id="result">
+                        <p class="empty">Run the classifier to see the label, its confidence and the response time.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a href="https://hossammostafa.ai">hossammostafa.ai</a>
+            <div class="token-row" aria-hidden="true">
+                <span></span><span></span><span></span><span class="on"></span><span></span><span></span>
             </div>
-            <div id="result" class="mt-4 fs-5"></div>
-        </div>
+            <span class="hm-label">AI engineering, measured.</span>
+        </footer>
     </div>
 
     <script>
+        const EXAMPLES = {
+            risk: "Rising sea levels and more frequent extreme weather events could damage our coastal facilities and disrupt our supply chains, increasing operating and insurance costs.",
+            opportunity: "Growing demand for low-carbon products opens new markets for our energy-efficient building solutions, which we expect to drive revenue growth over the next decade.",
+            neutral: "We emitted 13.4 million tonnes CO2 of Scope 2 (indirect emissions), being emissions arising from our consumption of purchased electricity, steam or heat.",
+        };
+        const TAG_CLASS = { risk: "hm-tag-signal", opportunity: "hm-tag-data", neutral: "" };
+
+        const input = document.getElementById("sentenceInput");
+        const button = document.getElementById("classifyBtn");
+        const resultDiv = document.getElementById("result");
+        const charCount = document.getElementById("charCount");
+        const themeToggle = document.getElementById("themeToggle");
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+            return node;
+        }
+
+        function stat(label, valueNode) {
+            const wrap = el("div", "stat");
+            wrap.append(el("span", "hm-label", label), valueNode);
+            return wrap;
+        }
+
+        function renderResult(result, elapsedMs) {
+            const label = result.label.toLowerCase();
+            const tag = el("span", `hm-tag result-tag ${TAG_CLASS[label] ?? ""}`, label);
+
+            const score = el("span", "stat-value", result.score.toFixed(3));
+            const time = el("span", "stat-value", elapsedMs.toFixed(0));
+            time.append(el("span", "unit", "ms"));
+
+            const wrap = el("div", "result");
+            wrap.append(stat("Label", tag), stat("Confidence", score), stat("Response time", time));
+            resultDiv.replaceChildren(wrap);
+        }
+
+        function renderError(message) {
+            const p = el("p", "error");
+            p.innerHTML =
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+            p.append(el("span", "", `Failed. ${message}`));
+            resultDiv.replaceChildren(p);
+        }
+
         async function classifySentence() {
-            const sentence = document.getElementById("sentenceInput").value;
-            const loader = document.getElementById("loader");
-            const resultDiv = document.getElementById("result");
+            const sentence = input.value.trim();
+            if (!sentence) {
+                renderError("Enter a paragraph to classify.");
+                input.focus();
+                return;
+            }
 
-            resultDiv.textContent = "";
-            loader.style.display = "block";
-
-            const startTime = performance.now();  // Start timing
+            button.disabled = true;
+            button.textContent = "Classifying…";
+            const startTime = performance.now();
 
             try {
                 const response = await fetch(`${window.location.origin}/classify`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ sentence }),
                 });
-
+                if (!response.ok) throw new Error(`Server returned ${response.status}.`);
                 const data = await response.json();
-                const endTime = performance.now();  // End timing
-                const elapsed = (endTime - startTime).toFixed(2);
-
-                // Display label and score in bold, plus elapsed time
-                resultDiv.innerHTML =
-                    `Label: <b>${data.result.label.toUpperCase()}</b> -- ` +
-                    `Score: <b>${data.result.score.toFixed(3)}</b> -- ` +
-                    `Response Time: <b>${elapsed} ms</b>`;
+                renderResult(data.result, performance.now() - startTime);
             } catch (err) {
-                resultDiv.textContent = "❌ Error: Unable to classify sentence.";
                 console.error(err);
+                renderError("The classifier could not be reached. Try again in a moment.");
             } finally {
-                loader.style.display = "none";
+                button.disabled = false;
+                button.textContent = "Classify paragraph";
             }
         }
 
-        // 🔥 This adds Enter key support
-        document.getElementById("sentenceInput").addEventListener("keypress", function (e) {
-            if (e.key === "Enter") {
+        function updateCount() {
+            const words = input.value.trim().split(/\s+/).filter(Boolean).length;
+            charCount.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            themeToggle.textContent = theme === "dark" ? "Light theme" : "Dark theme";
+        }
+
+        button.addEventListener("click", classifySentence);
+        input.addEventListener("input", updateCount);
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
                 classifySentence();
             }
         });
+        document.querySelectorAll("[data-example]").forEach((btn) =>
+            btn.addEventListener("click", () => {
+                input.value = EXAMPLES[btn.dataset.example];
+                updateCount();
+                input.focus();
+            })
+        );
+        themeToggle.addEventListener("click", () => {
+            const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            localStorage.setItem("theme", next);
+            applyTheme(next);
+        });
+
+        applyTheme(document.documentElement.dataset.theme);
+        updateCount();
     </script>
 </body>
-
 
 </html>

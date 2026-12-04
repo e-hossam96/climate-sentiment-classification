@@ -1,0 +1,224 @@
+/* Hossam Mostafa — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #f5f3ee; /* Page background everywhere: site body, social post ground, card front, slide ground. Warm off-white in light, near-black graphite in dark (never pure #000 or #FFF). */
+  --paper-raised: #fcfbf8; /* Anything that sits on the page: project cards, code blocks' frame, input fields, the business card back. Separated from paper by a `line` hairline, not a shadow. */
+  --paper-sunken: #ebe8e1; /* Recessed areas: code block body, table header row, footer band. */
+  --line: #d9d5cc; /* Decorative 1px hairlines: dividers, card outlines, table rules. Not for control borders (too faint to carry meaning). */
+  --line-strong: #8a8c90; /* Borders that carry meaning: input fields, secondary button outline, checkbox. Meets 3:1 on paper and paper-raised in both themes. */
+  --ink: #15171a; /* Primary text and the logo's 'h' on paper, paper-raised and paper-sunken (14:1+ in both themes). */
+  --ink-muted: #585b61; /* Secondary text: dates, captions, metadata, mono labels, signature job line. On paper, paper-raised and paper-sunken (5.5:1+ in both themes). */
+  --signal: #b5380a; /* The single brand accent (Signal Orange): the logo dot, primary buttons, links, one highlighted word per headline, the focus ring. Text in signal reads on paper, paper-raised, paper-sunken and signal-soft (4.7:1+). Use on max ~5% of any surface. */
+  --signal-soft: #f7e1d5; /* Quiet tint of signal: tag backgrounds, highlighted table row, selection colour. Text on it is `signal` or `ink`. */
+  --on-signal: #ffffff; /* Text and icons on a solid `signal` fill (primary button label). White in light, graphite in dark because the dark-theme orange is light. */
+  --data: #0e5e5a; /* Second hue, for data only: chart series 2, metrics, 'shipped'/success states, diagrams next to signal. Never decorative, never in the logo. Reads as text on paper, paper-raised, paper-sunken (6:1+). */
+  --data-soft: #d8ece9; /* Tint of data: success tag background, chart area fill. Text on it is `data` or `ink`. */
+  --focus-ring: var(--signal); /* Keyboard focus: a solid 2px ring in signal with a 2px offset in paper. Meets 3:1 on every surface. */
+  --chart-1: #b5380a; /* Chart series 1 and the highlighted series in focus charts (Signal Orange, chart-stepped). Marks only, never text. */
+  --chart-2: #00806a; /* Chart series 2 (teal). A slightly brighter step of `data` so marks clear the chroma floor. */
+  --chart-3: #a47400; /* Chart series 3 (ochre). */
+  --chart-4: #3f62c4; /* Chart series 4 (cobalt). Never paired with a purple in a gradient. */
+  --chart-5: #a8336f; /* Chart series 5 (plum). */
+  --chart-6: #5e7f1e; /* Chart series 6 (olive). The last hue: a 7th series folds into 'Other' or small multiples. */
+  --chart-context: #a9a6a0; /* De-emphasised series in focus charts (everything that isn't the story). Recessive by design; always paired with a direct label in `ink-muted`. About 2.2:1 on paper in both themes, below the 3:1 mark floor on purpose: the label carries identity. */
+  --chart-grid: var(--line); /* Horizontal gridlines, 1px. Never vertical gridlines. */
+  --chart-axis: var(--line-strong); /* The x baseline (1px). Tick labels use `ink-muted`, not this. */
+  --seq-1: #d8ece9; /* Sequential ramp step 1 (lowest value). Ramp is single-hue teal: heatmaps, choropleths, intensity. */
+  --seq-2: #a3d2cb; /* Sequential ramp step 2. */
+  --seq-3: #63b2a6; /* Sequential ramp step 3 (midpoint). */
+  --seq-4: #2b8c7e; /* Sequential ramp step 4. */
+  --seq-5: #0e5e5a; /* Sequential ramp step 5 (highest value). */
+  --div-neutral: #e2ded6; /* Diverging midpoint (zero, no change). Diverging charts run `chart-2` teal (good/above) ↔ neutral ↔ `chart-1` orange (bad/below). */
+  --danger: #a3221b; /* Errors and failed states only, always with an icon and a word ('Failed'). Never a chart series. Text on paper and paper-raised (6.7:1+ light, 5.9:1+ dark). */
+  --shadow-none: none; /* Everything at rest: cards, buttons, inputs, code blocks, images, social posts, the logo. The default; hover is shown by a darker border, never by lifting. */
+  --shadow-overlay: 0 8px 24px rgba(21, 23, 26, 0.12), 0 0 0 1px rgba(21, 23, 26, 0.08); /* Only for layers that float above the page and must read as separate: dropdown menus, tooltips, the command palette, modals, toasts. One level only; never stack or use on in-page content. */
+}
+[data-theme="dark"] {
+  --paper: #111214;
+  --paper-raised: #1a1b1e;
+  --paper-sunken: #0b0c0d;
+  --line: #2e3034;
+  --line-strong: #6b6e73;
+  --ink: #edebe6;
+  --ink-muted: #a2a39f;
+  --signal: #ff7442;
+  --signal-soft: #3a1f14;
+  --on-signal: #111214;
+  --data: #5cc2b8;
+  --data-soft: #13312e;
+  --focus-ring: var(--signal);
+  --chart-1: #f2652f;
+  --chart-2: #1fa88f;
+  --chart-3: #c99318;
+  --chart-4: #6f8be6;
+  --chart-5: #d0669f;
+  --chart-6: #86ad45;
+  --chart-context: #4a4c50;
+  --chart-grid: var(--line);
+  --chart-axis: var(--line-strong);
+  --seq-1: #13312e;
+  --seq-2: #1d5650;
+  --seq-3: #2a7d73;
+  --seq-4: #3fa597;
+  --seq-5: #7fcfc2;
+  --div-neutral: #2e3034;
+  --danger: #f07067;
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(237, 235, 230, 0.10);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap, tag inner vertical padding. */
+  --space-2: 8px; /* Gap between inline items, tag horizontal padding. */
+  --space-3: 12px; /* Button vertical padding x1, gap between label and heading. */
+  --space-4: 16px; /* Paragraph spacing, button horizontal padding, mobile page gutter. */
+  --space-6: 24px; /* Card padding, gap between cards. */
+  --space-8: 32px; /* Gap between a heading and its section content; desktop page gutter. */
+  --space-12: 48px; /* Between sub-sections; business card / social post outer margin at small scale. */
+  --space-16: 64px; /* Social post safe margin at 1080px (use 72px if the platform crops). */
+  --space-24: 96px; /* Between page sections on desktop. */
+  --space-32: 128px; /* Hero top/bottom padding on desktop. */
+  --radius-none: 0px; /* The logo, colour blocks, social post frames, images. */
+  --radius-sm: 2px; /* Tags, inline code, checkboxes. */
+  --radius-md: 4px; /* Buttons, inputs, cards, code blocks. The default. */
+  --radius-lg: 8px; /* Large containers only (modals, screenshot frames). Never rounder than this. */
+  --measure: 68ch; /* Max width of running text. */
+  --container: 1120px; /* Max width of the site's content column. */
+  --border-width: 1px; /* All hairlines and outlines. */
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-email: Arial, Helvetica, sans-serif;
+  --text-display: 600 64px/68px var(--font-sans); /* Site hero and social post headline only. One per page. Mobile: 44px/48px. */
+  --text-h1: 600 44px/52px var(--font-sans); /* Page title, article title, slide title. */
+  --text-h2: 600 32px/40px var(--font-sans); /* Section headings. */
+  --text-h3: 600 24px/32px var(--font-sans); /* Card titles, sub-sections. */
+  --text-h4: 500 20px/28px var(--font-sans); /* Small headings, business card name. */
+  --text-lead: 400 20px/32px var(--font-sans); /* Intro paragraph under a page title; social post sub-line. */
+  --text-body: 400 17px/28px var(--font-sans); /* All running text. Max line length 68ch. */
+  --text-small: 400 14px/22px var(--font-sans); /* Captions, footnotes, card meta. */
+  --text-label: 500 12px/16px var(--font-mono); /* UPPERCASE eyebrow labels, tags, section numbers (`01 /`), dates on social posts. */
+  --text-code: 400 14px/22px var(--font-mono); /* Inline code and code blocks; also URLs and handles on cards. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.h4 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,49 @@
+/* Hossam Mostafa — component styles. Loaded after tokens.css. Prefix: hm- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 28px; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--signal-soft); color: var(--ink); }
+a { color: var(--signal); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Layout helpers for previews */
+.hm-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-6); }
+.hm-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
+
+/* Mark (inline SVG): rects with .i (ink) and .s (signal) */
+.hm-mark { display: block; height: 32px; width: auto; }
+.hm-mark .i { fill: var(--ink); }
+.hm-mark .s { fill: var(--signal); }
+.hm-lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.hm-lockup .hm-mark { height: 22px; }
+.hm-lockup span { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+
+/* Button */
+.hm-btn { display: inline-flex; align-items: center; gap: var(--space-2); font: 500 15px/20px var(--font-sans); padding: 10px var(--space-4); border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
+.hm-btn-primary { background: var(--signal); color: var(--on-signal); }
+.hm-btn-primary:hover { filter: brightness(0.94); }
+.hm-btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.hm-btn-secondary:hover { background: var(--paper-sunken); }
+.hm-btn-link { background: none; border: none; padding: 10px 0; color: var(--signal); }
+.hm-btn-link::after { content: "→"; font-family: var(--font-mono); }
+
+/* Tag / eyebrow label */
+.hm-label { font: 500 12px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.hm-tag { display: inline-block; font: 500 12px/16px var(--font-mono); letter-spacing: 0.04em; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--paper-sunken); color: var(--ink); }
+.hm-tag-signal { background: var(--signal-soft); color: var(--signal); }
+.hm-tag-data { background: var(--data-soft); color: var(--data); }
+
+/* Project card: hairline outline, no shadow, no coloured side-border */
+.hm-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; }
+.hm-card:hover { border-color: var(--line-strong); }
+.hm-card h3 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.hm-card p { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 24px; }
+.hm-card .hm-metric { font: 500 14px/20px var(--font-mono); color: var(--data); }
+.hm-card .hm-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Code */
+.hm-code { font: 400 14px/22px var(--font-mono); background: var(--paper-sunken); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); margin: 0; overflow-x: auto; color: var(--ink); }
+.hm-code .k { color: var(--signal); }
+.hm-code .c { color: var(--ink-muted); }
+.hm-code .n { color: var(--data); }
+code.hm-inline { font: 400 0.88em var(--font-mono); background: var(--paper-sunken); padding: 1px 5px; border-radius: var(--radius-sm); }
